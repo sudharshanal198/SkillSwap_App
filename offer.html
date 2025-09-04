@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Offer a Skill</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon">
+    <style>
+        :root { --light-bg: #fdfcff; --primary-purple: #8e44ad; --secondary-purple: #9b59b6; --deep-purple: #341f4b; --subtle-gray: #f4f4f4; --text-dark: #333; --text-light: #fff; --gradient: linear-gradient(45deg, var(--primary-purple), var(--secondary-purple)); }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--light-bg); color: var(--text-dark); }
+        .navbar { background-color: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 1rem 0; }
+        .navbar-brand { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 2rem; color: var(--primary-purple); }
+        .nav-link { font-weight: 500; color: var(--deep-purple); position: relative; padding-bottom: 5px; }
+        .nav-link:after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 0; height: 2px; background: var(--gradient); transition: width 0.3s ease-out; }
+        .nav-link:hover:after, .nav-link.active:after { width: 80%; }
+        .nav-link.active { color: var(--primary-purple) !important; }
+        .section-padding { padding: 6rem 0; }
+        .section-title { font-family: 'Playfair Display', serif; color: var(--deep-purple); font-size: 2.8rem; margin-bottom: 3rem; }
+        .btn-primary { background: var(--gradient); border: none; padding: 0.8rem 2rem; font-weight: 600; border-radius: 50px; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 5px 15px rgba(142, 68, 173, 0.4); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(142, 68, 173, 0.5); }
+        .footer { background-color: var(--deep-purple); color: #ccc; padding: 4rem 0 2rem 0; margin-top: 6rem; }
+        .footer a { color: var(--text-light); text-decoration: none; transition: color 0.3s; }
+        .footer a:hover { color: var(--secondary-purple); }
+        .form-container { background-color: white; padding: 3rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.07); }
+        .form-control, .form-select { border-radius: 8px; padding: 0.9rem 1rem; border: 1px solid #ddd; transition: border-color 0.3s, box-shadow 0.3s; }
+        .form-control:focus, .form-select:focus { border-color: var(--primary-purple); box-shadow: 0 0 0 0.25rem rgba(142, 68, 173, 0.2); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SkillSwap</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="browse.html">Browse Skills</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="offer.html">Offer a Skill</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container section-padding">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="text-center mb-5">
+                    <h1 class="section-title">Share Your Talent</h1>
+                    <p class="lead text-secondary">Have a skill to teach? Fill out the form below to add it to our listings.</p>
+                </div>
+                <div class="form-container">
+                    <form>
+                        <div class="mb-3"><label for="fullName" class="form-label fw-medium">Full Name</label><input type="text" class="form-control" id="fullName" placeholder="e.g., Arun Prakash" required></div>
+                        <div class="mb-3"><label for="email" class="form-label fw-medium">Email Address</label><input type="email" class="form-control" id="email" placeholder="you@example.com" required></div>
+                        <hr class="my-4">
+                        <div class="mb-3"><label for="skillOffered" class="form-label fw-medium">Skill You Can Teach</label><input type="text" class="form-control" id="skillOffered" placeholder="e.g., Python Programming" required></div>
+                        <div class="mb-3"><label for="skillCategory" class="form-label fw-medium">Skill Category</label><select class="form-select" id="skillCategory" required><option selected disabled value="">Choose...</option><option>Technology</option><option>Music</option><option>Arts & Crafts</option><option>Business</option><option>Health & Wellness</option><option>Languages</option><option>Writing</option><option>Other</option></select></div>
+                        <div class="mb-3"><label for="skillDescription" class="form-label fw-medium">Brief Description of Your Skill</label><textarea class="form-control" id="skillDescription" rows="3" placeholder="Describe what you can teach."></textarea></div>
+                        <div class="mb-4"><label for="skillWanted" class="form-label fw-medium">Skill You Want to Learn</label><input type="text" class="form-control" id="skillWanted" placeholder="e.g., Pottery, etc." required></div>
+                        <div class="d-grid"><button type="submit" class="btn btn-primary btn-lg"><i class="fa-solid fa-paper-plane me-2"></i>Submit My Offer</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center"><p class="mb-2">&copy; 2025 SkillSwap. All Rights Reserved.</p><p class="mb-0"><a href="index.html">Home</a> &nbsp;|&nbsp; <a href="browse.html">Browse</a> &nbsp;|&nbsp; <a href="offer.html">Offer</a> &nbsp;|&nbsp; <a href="about.html">About</a></p></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
